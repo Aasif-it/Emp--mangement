@@ -1,0 +1,49 @@
+package com.aasif.Emp_mangement.service;
+
+import com.aasif.Emp_mangement.model.Employee;
+import com.aasif.Emp_mangement.repository.EmployeeRepo;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class EmployeeService {
+    private EmployeeRepo employeeRepo;
+
+    public EmployeeService(EmployeeRepo employeeRepo ){
+        this.employeeRepo=employeeRepo;
+    }
+    public Employee createEmployee(Employee employee) {
+        return employeeRepo.save(employee);
+    }
+
+    public List<Employee> getAllEmployee() {
+        return employeeRepo.findAll();
+    }
+
+    public Employee getAllEmployeeById(Long id) {
+        return employeeRepo.findById(id).orElseThrow(()-> new RuntimeException("Employee not found By id "+id) );
+
+    }
+
+    public Employee updateEmployee(Long id, Employee updateEmployee) {
+       Employee existingEmployee =  employeeRepo.findById(id)
+               .orElseThrow(()-> new RuntimeException("Employee not found by id"+id));
+       existingEmployee.setName(updateEmployee.getName());
+       existingEmployee.setEmail(updateEmployee.getEmail());
+       existingEmployee.setDesignation(updateEmployee.getDesignation());
+       existingEmployee.setJoiningDate(updateEmployee.getJoiningDate());
+       existingEmployee.setPhone(updateEmployee.getPhone());
+       existingEmployee.setSalary(updateEmployee.getSalary());
+       existingEmployee.setStatus(updateEmployee.getStatus());
+
+       return employeeRepo.save(existingEmployee);
+    }
+
+    public void deleteEmployee(Long id) {
+        Employee existingEmployee = employeeRepo.findById(id)
+                .orElseThrow(()-> new RuntimeException("Employee id not find "+ id));
+        employeeRepo.delete(existingEmployee);
+
+    }
+}
