@@ -1,5 +1,6 @@
 package com.aasif.Emp_mangement.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
@@ -7,6 +8,10 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "emp_details")
 public class Employee {
+    @JsonBackReference
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Department department;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -84,5 +89,13 @@ public class Employee {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
     }
 }

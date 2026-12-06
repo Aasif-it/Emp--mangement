@@ -4,8 +4,10 @@ import com.aasif.Emp_mangement.model.Employee;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public interface EmployeeRepo extends JpaRepository<Employee,Long> {
 
-    Iterable<Long> id(Long id);
+    List<Employee> findByDepartment_Id(Long departmentId);
 }

@@ -1,6 +1,8 @@
 package com.aasif.Emp_mangement.service;
 
+import com.aasif.Emp_mangement.model.Department;
 import com.aasif.Emp_mangement.model.Employee;
+import com.aasif.Emp_mangement.repository.DepartmentRepo;
 import com.aasif.Emp_mangement.repository.EmployeeRepo;
 import org.springframework.stereotype.Service;
 
@@ -8,10 +10,12 @@ import java.util.List;
 
 @Service
 public class EmployeeService {
-    private EmployeeRepo employeeRepo;
+    private final DepartmentRepo departmentRepo;
+    private final EmployeeRepo employeeRepo;
 
-    public EmployeeService(EmployeeRepo employeeRepo ){
+    public EmployeeService(EmployeeRepo employeeRepo, DepartmentRepo departmentRepo){
         this.employeeRepo=employeeRepo;
+        this.departmentRepo = departmentRepo;
     }
     public Employee createEmployee(Employee employee) {
         return employeeRepo.save(employee);
@@ -46,4 +50,18 @@ public class EmployeeService {
         employeeRepo.delete(existingEmployee);
 
     }
+    public List<Employee> getEmployeesByDepartment(Long departmentId) {
+        return employeeRepo.findByDepartment_Id(departmentId);
+    }
+
+    public Employee assignDepartment(Long employeeId,Long departmentId){
+        Employee employee = employeeRepo.findById(employeeId)
+                .orElseThrow(()-> new RuntimeException("Employee not found "+employeeId));
+
+        Department department = departmentRepo.findById(departmentId)
+                .orElseThrow(()->new RuntimeException("Depart not found "+departmentId));
+
+        employee.setDepartment(department);
+        return employeeRepo.save(employee);
+     }
 }

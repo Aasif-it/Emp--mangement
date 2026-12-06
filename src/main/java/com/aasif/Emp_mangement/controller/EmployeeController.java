@@ -11,7 +11,7 @@ import java.util.List;
 
 
 @RestController
-@RequestMapping("/api/employee")
+@RequestMapping("/api/employees")
 public class EmployeeController {
     private EmployeeService employeeService;
 
@@ -55,4 +55,14 @@ public class EmployeeController {
        return "Delete Employee Successful";
     }
 
+    @GetMapping("/department/{departmentId}")
+    public List<Employee> getEmployeesByDepartment(
+            @PathVariable Long departmentId) {
+
+        return employeeService.getEmployeesByDepartment(departmentId);
+    }
+    @PutMapping("/{employeeId}/department/{departmentId}")
+    public Employee assignDepartment(@PathVariable Long employeeId, @PathVariable Long departmentId ){
+       return employeeService.assignDepartment(employeeId,departmentId);
+    }
 }
