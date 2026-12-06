@@ -1,5 +1,6 @@
 package com.aasif.Emp_mangement.service;
 
+import com.aasif.Emp_mangement.execption.ResourceNotFoundExecption;
 import com.aasif.Emp_mangement.model.Department;
 import com.aasif.Emp_mangement.repository.DepartmentRepo;
 import org.springframework.stereotype.Service;
@@ -20,7 +21,7 @@ public class DepartmentService {
 
     public Department getDepartmentById(Long id){
         return departmentRepo.findById(id)
-                .orElseThrow(()-> new RuntimeException("Department not find " + id));
+                .orElseThrow(()-> new ResourceNotFoundExecption("Department not find " + id));
     }
 
     public List<Department> getAllDepartments(){

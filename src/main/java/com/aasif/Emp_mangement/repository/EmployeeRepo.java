@@ -10,4 +10,6 @@ import java.util.List;
 public interface EmployeeRepo extends JpaRepository<Employee,Long> {
 
     List<Employee> findByDepartment_Id(Long departmentId);
+    boolean existsByEmail(String email);
+    boolean existsByEmailAndIdNot(String email, Long id);
 }
