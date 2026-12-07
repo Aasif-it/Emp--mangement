@@ -6,6 +6,10 @@ import com.aasif.Emp_mangement.model.Department;
 import com.aasif.Emp_mangement.model.Employee;
 import com.aasif.Emp_mangement.repository.DepartmentRepo;
 import com.aasif.Emp_mangement.repository.EmployeeRepo;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -75,5 +79,36 @@ public class EmployeeService {
         return employeeRepo.save(employee);
      }
 
+     public List<Employee> searchEmployeeByName(String name){
+        return employeeRepo.findByNameContainingIgnoreCase(name);
+     }
+
+     public List<Employee> searchEmployeeByDesignation(String designation) {
+         return employeeRepo.findByDesignationContainingIgnoreCase(designation);
+     }
+
+     public Page<Employee> getEmployeeWithPagination(int size, int page){
+         Pageable pageable = PageRequest.of(page,size);
+        return employeeRepo.findAll(pageable);
+    }
+    public List<Employee> sortEmployees(String sortBy, String direction) {
+
+        Sort sort = direction.equalsIgnoreCase("desc")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        return employeeRepo.findAll(sort);
+    }
+    public Employee updateEmployeeStatus(Long id, String status) {
+
+        Employee employee = employeeRepo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundExecption(
+                        "Employee not found with id: " + id
+                ));
+
+        employee.setStatus(status.toUpperCase());
+
+        return employeeRepo.save(employee);
+    }
 
 }
